@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | TrueHire</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-icon"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <p class="auth-eyebrow">TRUEHIRE</p>
+            <h1>Welcome back</h1>
+            <p>Log in to check a job posting or view your history</p>
+
+            {% if error %}<div class="alert danger">{{ error }}</div>{% endif %}
+            {% if message %}<div class="alert success">{{ message }}</div>{% endif %}
+
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label>USERNAME</label>
+                    <div class="input-wrap">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                        <input type="text" name="username" required autofocus>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <div class="input-wrap">
+                        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                        <input type="password" name="password" required>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">
+                    Sign in
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+            </form>
+
+            <div class="auth-footer">New here? <a href="/signup">Create an account</a></div>
+        </div>
+    </div>
+</body>
+</html>

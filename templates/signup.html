@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | TrueHire</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <div class="auth-icon"><svg class="icon" viewBox="0 0 24 24" width="28" height="28"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3.5-6 7-6s7 2 7 6"/><path d="M18 8h4M20 6v4"/></svg></div>
+            <p class="auth-eyebrow">TRUEHIRE</p>
+            <h1>Create your account</h1>
+            <p>Start checking job postings in under a minute</p>
+
+            {% if error %}<div class="alert danger">{{ error }}</div>{% endif %}
+
+            <form method="POST" action="/signup">
+                <div class="form-group">
+                    <label>USERNAME</label>
+                    <div class="input-wrap">
+                        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+                        <input type="text" name="username" placeholder="e.g. sanjay_kumar" required autofocus>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <div class="input-wrap">
+                        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                        <input type="password" name="password" placeholder="••••••••" required minlength="4">
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit">
+                    Create account
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+            </form>
+
+            <div class="auth-footer">Already have an account? <a href="/login">Log in instead</a></div>
+        </div>
+    </div>
+</body>
+</html>
